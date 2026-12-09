@@ -1,0 +1,51 @@
+name: 'RenderPress OG Image'
+description: 'Generate an Open Graph image (1200x630) from a title, or screenshot a URL, at build time'
+author: 'RenderPress'
+branding:
+  icon: 'image'
+  color: 'blue'
+inputs:
+  api-key:
+    description: 'RenderPress API key (free at https://renderpress.dev). Store it as a secret.'
+    required: true
+  title:
+    description: 'Title on the OG image'
+    required: false
+  subtitle:
+    description: 'Subtitle'
+    required: false
+  site:
+    description: 'Site name shown at the bottom'
+    required: false
+  bg:
+    description: 'Background hex color, without #'
+    required: false
+  color:
+    description: 'Text hex color, without #'
+    required: false
+  url:
+    description: 'If set, screenshot this public URL instead of drawing a title card'
+    required: false
+  output:
+    description: 'Where to write the PNG'
+    required: false
+    default: 'og.png'
+outputs:
+  path:
+    description: 'Path of the generated image'
+    value: ${{ steps.render.outputs.path }}
+runs:
+  using: 'composite'
+  steps:
+    - id: render
+      shell: bash
+      run: bash "$GITHUB_ACTION_PATH/render.sh"
+      env:
+        RP_API_KEY: ${{ inputs.api-key }}
+        RP_TITLE: ${{ inputs.title }}
+        RP_SUBTITLE: ${{ inputs.subtitle }}
+        RP_SITE: ${{ inputs.site }}
+        RP_BG: ${{ inputs.bg }}
+        RP_COLOR: ${{ inputs.color }}
+        RP_URL: ${{ inputs.url }}
+        RP_OUTPUT: ${{ inputs.output }}
