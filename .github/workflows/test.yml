@@ -1,0 +1,22 @@
+name: test
+on: workflow_dispatch
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./
+        id: card
+        with:
+          api-key: ${{ secrets.RENDERPRESS_KEY }}
+          title: 'Quotes "and" $(echo nothing) & more'
+          subtitle: 'Test run'
+          output: 'dist/card.png'
+      - uses: ./
+        with:
+          api-key: ${{ secrets.RENDERPRESS_KEY }}
+          url: https://example.com
+          output: 'dist/page.png'
+      - run: |
+          file dist/card.png | grep 'PNG image data, 1200 x 630'
+          file dist/page.png | grep 'PNG image data'
